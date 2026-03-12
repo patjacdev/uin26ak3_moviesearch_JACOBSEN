@@ -5,18 +5,19 @@ import History from "../components/History"
 export default function Home(){
     const [search, setSearch] = useState()
     const storedHistory = localStorage.getItem("search")
-
     const [focused, setFocused] = useState(false)
-
     const [history, setHistory] = useState(storedHistory ? JSON.parse(storedHistory) : [])
 
     const baseUrl = `http://www.omdbapi.com/?s=${search}&apikey=`
 
     const apiKey = import.meta.env.VITE_APP_API_KEY
 
+
     useEffect(()=>{
         localStorage.setItem("search", JSON.stringify(history))
     },[history])
+
+
 
     const getMovies = async()=>{
         try
