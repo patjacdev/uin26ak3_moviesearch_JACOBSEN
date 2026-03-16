@@ -1,18 +1,16 @@
-import './App.css'
-import { Route, Routes } from 'react-router-dom'
+import { Route, Routes, Link } from 'react-router-dom'
 import Home from './pages/Home'
 import Movie from './pages/Movie'
+import './App.css'
 
-
-function App() {
-
+export default function App() {
   return (
-    <Routes>
-      <Route index element={<Home />} />
-      <Route path=":movie" element={<Movie />} />
-   
-    </Routes>
+    <>
+      <header><nav><Link to="/"><h1>De beste filmene</h1></Link></nav></header>
+      <main><Routes>
+        <Route index element={<Home />} />
+        <Route path="/:movie" element={<Movie />} />
+      </Routes></main>
+    </>
   )
 }
-
-export default App
